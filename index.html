@@ -1,0 +1,4302 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [DEMO LAYER] Title prefix marks the tab, bookmark and any link preview. -->
+  <title>[DEMO] MLL Lawyers &amp; Consultants — Melbourne Legal Practice</title>
+  <meta name="description" content="MLL Lawyers &amp; Consultants is a boutique Melbourne law practice at Level 6, 160 Queen Street, Melbourne VIC 3000, advising businesses and private clients on commercial, property, franchising, immigration and intellectual property matters.">
+
+  <!-- [DEMO LAYER] Keeps the preview out of search results. Deliberately not
+       paired with a robots.txt Disallow: a blocked crawler can never read this
+       tag, so the URL could still be indexed from inbound links. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+
+  <!-- Favicon derived from the practice-supplied logo -->
+  <link rel="icon" type="image/png" href="assets/mll-favicon.png">
+  <link rel="apple-touch-icon" href="assets/mll-favicon.png">
+
+  <!-- Google Fonts: Newsreader (upright 400 & 500) + IBM Plex Sans (400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — STRICTLY DERIVED FROM THE MLL LAWYERS LOGO
+       ========================================================================== */
+    :root {
+      --paper: #F7F6F2;
+      --sheet: #FCFBF8;
+      --ink: #263849;
+      --slate: #526475;
+      --gold: #C98B1C;
+      --gold-light: #E2AA38;
+      --gold-mid: #D69A24;
+      --gold-deep: #C58817;
+      --ochre-text: #9A670E;
+      --gold-tint: rgba(201, 139, 28, 0.08);
+      --rule: rgba(38, 56, 73, 0.16);
+      --rule-strong: #263849;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+      --max-w: 1180px;
+      --gutter: clamp(1.125rem, 3vw, 2.5rem);
+      --radius: 2px;
+    }
+
+    /* ==========================================================================
+       2. RESET, TYPOGRAPHY & ACCESSIBILITY FOUNDATIONS
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.62;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, figcaption, fieldset, legend {
+      margin: 0;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Headings: Upright Newsreader, sentence case, tight editorial tracking, zero italic accents */
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-optical-sizing: auto;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.5vw, 3.45rem);
+      line-height: 1.09;
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.13;
+    }
+
+    h3 {
+      font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+      line-height: 1.2;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 1rem;
+      z-index: 1000;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 0;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Crisp keyboard focus outlines */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    label.focus-target:focus-within {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.85rem;
+    }
+
+    /* ==========================================================================
+       3. BUTTONS, LINKS & COPY CONTROLS (0-2PX CORNERS, ZERO SHADOWS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ochre-text);
+      border-color: var(--ochre-text);
+      color: var(--sheet);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-sheet {
+      background-color: var(--sheet);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-sheet:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .text-link {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 120ms ease, text-decoration-color 120ms ease;
+    }
+
+    .text-link:hover {
+      color: var(--ochre-text);
+      text-decoration-color: var(--ochre-text);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      min-width: 58px;
+      padding: 0.25rem 0.65rem;
+      background-color: transparent;
+      color: var(--slate);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .copy-btn.is-copied {
+      border-color: var(--ochre-text);
+      color: var(--ochre-text);
+      background-color: var(--gold-tint);
+    }
+
+    .copy-btn-mini {
+      min-height: 28px;
+      min-width: 48px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.6875rem;
+    }
+
+    /* ==========================================================================
+       4. TOP UTILITY STRIP & STICKY LIGHT HEADER
+       ========================================================================== */
+    .utility-strip {
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-top: 0.55rem;
+      padding-bottom: 0.55rem;
+    }
+
+    .utility-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.85rem;
+    }
+
+    .utility-firm {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .utility-sep {
+      color: var(--rule);
+      user-select: none;
+    }
+
+    .utility-copy-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .utility-val {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 76px;
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-svg {
+      height: 44px;
+      width: auto;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ochre-text);
+      border-bottom-color: var(--gold);
+    }
+
+    .header-cta {
+      margin-left: 0.75rem;
+      min-height: 44px;
+      padding: 0.55rem 1.25rem;
+      font-size: 0.875rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      min-width: 82px;
+      padding: 0.5rem 0.9rem;
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .mobile-drawer {
+      display: none;
+      background-color: var(--sheet);
+      border-top: 1px solid var(--rule);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .mobile-nav-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .mobile-nav-list li:last-child {
+      border-bottom: none;
+      padding: 1rem 0;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 50px;
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--ochre-text);
+    }
+
+    .mobile-nav-idx {
+      font-size: 0.75rem;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       5. ARCHITECTURAL PHOTO MOUNTS (FIG. 01, FIG. 02, FIG. 03)
+       ========================================================================== */
+    .photo-figure {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+    }
+
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ratio-4-5 {
+      aspect-ratio: 4 / 5;
+    }
+
+    .ratio-3-4 {
+      aspect-ratio: 3 / 4;
+    }
+
+    .ratio-16-10 {
+      aspect-ratio: 16 / 10;
+    }
+
+    /* Subtle hairline architectural crop ticks inside empty mount */
+    .crop-tick {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .crop-tl { top: 12px; left: 12px; border-top: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong); }
+    .crop-tr { top: 12px; right: 12px; border-top: 1px solid var(--rule-strong); border-right: 1px solid var(--rule-strong); }
+    .crop-bl { bottom: 12px; left: 12px; border-bottom: 1px solid var(--rule-strong); border-left: 1px solid var(--rule-strong); }
+    .crop-br { bottom: 12px; right: 12px; border-bottom: 1px solid var(--rule-strong); border-right: 1px solid var(--rule-strong); }
+
+    .photo-stage.has-image .crop-tick {
+      display: none;
+    }
+
+    .photo-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-stage.has-image .photo-img {
+      display: block;
+    }
+
+    .photo-empty-overlay {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      max-width: 20rem;
+    }
+
+    .photo-stage.has-image .photo-empty-overlay {
+      display: none;
+    }
+
+    .photo-plate-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .photo-plate-rule {
+      width: 36px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 0.75rem auto;
+    }
+
+    .photo-plate-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+
+    .photo-plate-note {
+      font-size: 0.8125rem;
+      color: var(--slate);
+      line-height: 1.5;
+      margin-bottom: 1.15rem;
+    }
+
+    .photo-load-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .photo-load-label:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Subtle Replace button on hover/focus once image is loaded */
+    .photo-replace-label {
+      display: none;
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 4;
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      background-color: rgba(247, 246, 242, 0.94);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 150ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .photo-stage.has-image .photo-replace-label {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .photo-stage.has-image:hover .photo-replace-label,
+    .photo-stage.has-image:focus-within .photo-replace-label {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      .photo-stage.has-image .photo-replace-label {
+        opacity: 1;
+      }
+    }
+
+    .photo-replace-label:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .photo-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--paper);
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+
+    .photo-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .photo-remove-btn {
+      display: none;
+      background: transparent;
+      border: 0;
+      padding: 0.25rem 0;
+      min-height: 32px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ochre-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .photo-figure.has-image .photo-remove-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       6. HERO / OPENING EDITORIAL BAND
+       ========================================================================== */
+    .hero-section {
+      padding-top: clamp(2.25rem, 5vw, 4rem);
+      padding-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .hero-title {
+      max-width: 19ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--slate);
+      max-width: 56ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-contact-strip {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .hero-strip-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.90625rem;
+    }
+
+    .hero-strip-row:last-child {
+      border-bottom: none;
+    }
+
+    .hero-strip-row dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .hero-strip-row dd {
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       7. SHARED EDITORIAL SECTIONS
+       ========================================================================== */
+    .editorial-section {
+      padding-top: clamp(3rem, 6vw, 5rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .section-head-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 2.25rem;
+    }
+
+    .section-head-note {
+      font-size: 0.96875rem;
+      line-height: 1.62;
+      color: var(--slate);
+      max-width: 48ch;
+    }
+
+    /* ==========================================================================
+       8. FORM MLL-01 — INTERACTIVE LEGAL STATIONERY CHECKLIST
+       ========================================================================== */
+    .form-sheet {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-top: 3px solid var(--gold);
+      border-radius: 0;
+    }
+
+    .form-header-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 1.15rem 1.5rem;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .form-code-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+    }
+
+    .form-code {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-doc-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .form-progress-readout {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-progress-readout.is-ready {
+      color: var(--ochre-text);
+    }
+
+    .form-progress-track {
+      width: 100%;
+      height: 2px;
+      background-color: var(--rule);
+    }
+
+    .form-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--gold);
+      transition: width 180ms ease;
+    }
+
+    .form-part {
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .form-part:last-of-type {
+      border-bottom: none;
+    }
+
+    .form-part-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .form-part-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .form-part-sub {
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+
+    .clear-ticks-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.15rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ochre-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .clear-ticks-btn.is-hidden {
+      display: none;
+    }
+
+    /* Square-Edged Matter Selector Strip (5 Matter Types) */
+    .matter-selector-fieldset {
+      border: 0;
+      padding: 0;
+    }
+
+    .matter-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .matter-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 52px;
+      padding: 0.85rem 1.25rem;
+      background-color: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .matter-tab:last-child {
+      border-bottom: none;
+    }
+
+    .matter-tab:hover {
+      background-color: var(--paper);
+    }
+
+    .matter-tab.is-active {
+      background-color: var(--gold-tint);
+      box-shadow: inset 3px 0 0 0 var(--gold);
+    }
+
+    .matter-tab input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .matter-tab-idx {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.5rem;
+    }
+
+    .matter-tab.is-active .matter-tab-idx {
+      color: var(--ochre-text);
+    }
+
+    .matter-tab-name {
+      font-size: 0.90625rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* Numbered Checklist Rows (01-05) */
+    .checklist-list {
+      width: 100%;
+    }
+
+    .checklist-row {
+      display: grid;
+      grid-template-columns: 2.75rem 46px 1fr;
+      align-items: start;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 120ms ease;
+    }
+
+    .checklist-row:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-row:hover {
+      background-color: var(--paper);
+    }
+
+    .checklist-idx {
+      padding: 1.05rem 0 1.05rem 1.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .checklist-row.is-checked .checklist-idx {
+      color: var(--ochre-text);
+    }
+
+    .checklist-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding-top: 1.05rem;
+      cursor: pointer;
+    }
+
+    .checklist-box-wrap input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 44px;
+      height: 44px;
+      top: 0.2rem;
+      left: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-square {
+      width: 19px;
+      height: 19px;
+      border: 1.25px solid var(--ink);
+      border-radius: 1px;
+      background-color: var(--sheet);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .checklist-box-wrap input[type="checkbox"]:focus-visible + .checkbox-square {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .checklist-row.is-checked .checkbox-square {
+      background-color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .checkbox-tick {
+      width: 12px;
+      height: 12px;
+      stroke: var(--sheet);
+      stroke-width: 2.25;
+      fill: none;
+      opacity: 0;
+    }
+
+    .checklist-row.is-checked .checkbox-tick {
+      opacity: 1;
+    }
+
+    .checklist-content {
+      display: block;
+      padding: 0.95rem 1.5rem 0.95rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .checklist-title {
+      display: block;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      margin-bottom: 0.2rem;
+    }
+
+    .checklist-detail {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--slate);
+      line-height: 1.52;
+    }
+
+    .checklist-row.is-checked .checklist-content {
+      opacity: 0.62;
+    }
+
+    .checklist-row.is-checked .checklist-title {
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Practice Note + Optional Client Notes Row */
+    .form-notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      background-color: var(--sheet);
+    }
+
+    .practice-note-box {
+      border-left: 2px solid var(--gold);
+      background-color: var(--paper);
+      padding: 1rem 1.25rem;
+    }
+
+    .practice-note-heading {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ochre-text);
+      margin-bottom: 0.45rem;
+    }
+
+    .practice-note-text {
+      font-size: 0.90625rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .form-mini-notes-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-mini-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.90625rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--sheet);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      resize: vertical;
+    }
+
+    .form-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background-color: var(--paper);
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .form-footer-hint {
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+
+    .form-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .print-letterhead,
+    .print-signoff {
+      display: none;
+    }
+
+    /* ==========================================================================
+       9. AREAS OF PRACTICE — UNDERLINE FILTER & 2-COL RULED LEDGER
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.25rem;
+      margin-bottom: 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+    }
+
+    .filter-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--slate);
+      cursor: pointer;
+      transition: color 120ms ease, border-color 120ms ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--ink);
+    }
+
+    .filter-tab.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--gold);
+    }
+
+    .filter-count {
+      font-size: 0.8125rem;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .practice-ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .practice-cell {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .practice-cell.is-hidden {
+      display: none;
+    }
+
+    .practice-cell-top {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+
+    .practice-num {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.25rem;
+    }
+
+    .practice-cat-tag {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .practice-desc {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .practice-scope {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .practice-scope li {
+      position: relative;
+      padding-left: 0.95rem;
+      font-size: 0.875rem;
+      color: var(--slate);
+      line-height: 1.48;
+    }
+
+    .practice-scope li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 5px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .practice-cell-foot {
+      padding-left: 3.25rem;
+    }
+
+    .checklist-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      background: transparent;
+      border: 0;
+      padding: 0.25rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .checklist-jump-btn:hover {
+      color: var(--ochre-text);
+      text-decoration-color: var(--ochre-text);
+    }
+
+    /* ==========================================================================
+       10. THE FIRM — MARK L. LOVELL & ASSOCIATES (FIG. 02 & FIG. 03)
+       ========================================================================== */
+    .firm-profile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .firm-bio-title {
+      margin-bottom: 0.45rem;
+    }
+
+    .firm-bio-role {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ochre-text);
+      margin-bottom: 1.35rem;
+    }
+
+    .firm-bio-text {
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--ink);
+      max-width: 60ch;
+      margin-bottom: 1rem;
+    }
+
+    .firm-bio-text.muted {
+      color: var(--slate);
+    }
+
+    .firm-record-dl {
+      margin-top: 1.75rem;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .firm-record-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.90625rem;
+    }
+
+    .firm-record-row:last-child {
+      border-bottom: none;
+    }
+
+    .firm-record-row dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+
+    .firm-record-row dd {
+      color: var(--ink);
+    }
+
+    .firm-record-row dd.slot-note {
+      color: var(--slate);
+    }
+
+    /* Full-width Fig. 03 Architectural Frame */
+    .firm-office-band {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Three-column hairline-ruled engagement principles strip */
+    .principles-strip {
+      padding-top: 2.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .principle-col {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .principle-idx {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.65rem;
+    }
+
+    .principle-col h3 {
+      margin-bottom: 0.55rem;
+    }
+
+    .principle-col p {
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      color: var(--slate);
+      max-width: 42ch;
+    }
+
+    /* ==========================================================================
+       11. CONTACT & CONFIDENTIAL ENQUIRY SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    .office-ledger-title {
+      margin-bottom: 1.25rem;
+    }
+
+    .office-ledger {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .office-ledger-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .office-ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .office-ledger-main {
+      min-width: 0;
+    }
+
+    .office-ledger-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 0.25rem;
+    }
+
+    .office-ledger-val {
+      font-size: 0.96875rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .office-ledger-sub {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--slate);
+      margin-top: 0.2rem;
+    }
+
+    .contact-disclaimer {
+      margin-top: 1.25rem;
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      color: var(--slate);
+    }
+
+    /* Confidential Enquiry Form Sheet */
+    .enquiry-sheet {
+      background-color: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+    }
+
+    .enquiry-sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .enquiry-req-note {
+      font-size: 0.8125rem;
+      color: var(--slate);
+    }
+
+    .req-star {
+      color: var(--ochre-text);
+      font-weight: 600;
+    }
+
+    .attached-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.4rem;
+      background-color: var(--gold-tint);
+      border-left: 2px solid var(--gold);
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+
+    .attached-banner.is-visible {
+      display: flex;
+    }
+
+    .banner-dismiss-btn {
+      background: transparent;
+      border: 0;
+      padding: 0.25rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ochre-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .enquiry-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .field-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      color: var(--ink);
+      background-color: var(--sheet);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      appearance: none;
+    }
+
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23263849' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.5rem;
+    }
+
+    .field-textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .field-input[aria-invalid="true"],
+    .field-select[aria-invalid="true"],
+    .field-textarea[aria-invalid="true"] {
+      border-color: var(--ochre-text);
+      background-color: var(--gold-tint);
+    }
+
+    /* Preferred contact radio options */
+    .contact-pref-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .pref-radio-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .pref-radio-label:has(input:checked) {
+      border-color: var(--ink);
+      background-color: var(--gold-tint);
+    }
+
+    .pref-radio-label input {
+      accent-color: var(--ink);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      color: var(--ochre-text);
+      font-weight: 500;
+      min-height: 1.1em;
+    }
+
+    .enquiry-submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.4rem;
+    }
+
+    .confirmation-panel {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.35rem;
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-left: 3px solid var(--gold);
+    }
+
+    .confirmation-panel.is-visible {
+      display: block;
+    }
+
+    .confirmation-panel-title {
+      font-size: 0.96875rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .confirmation-panel-body {
+      font-size: 0.875rem;
+      line-height: 1.58;
+      color: var(--slate);
+    }
+
+    .confirmation-ref {
+      color: var(--ochre-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       12. LIGHT EDITORIAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--paper);
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .footer-desc {
+      margin-top: 1rem;
+      font-size: 0.90625rem;
+      line-height: 1.6;
+      color: var(--slate);
+      max-width: 40ch;
+    }
+
+    .footer-download-wrap {
+      margin-top: 1.25rem;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.90625rem;
+      color: var(--slate);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ochre-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-office-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.90625rem;
+      color: var(--slate);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE BREAKPOINTS (MOBILE-FIRST -> TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .hero-strip-row,
+      .firm-record-row {
+        grid-template-columns: 9.5rem 1fr;
+        gap: 1rem;
+        align-items: baseline;
+      }
+
+      .field-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .matter-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .matter-tab {
+        border-right: 1px solid var(--rule);
+      }
+
+      .matter-tab:nth-child(2n) {
+        border-right: none;
+      }
+
+      .matter-tab:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .brand-logo-svg {
+        height: 48px;
+      }
+
+      .desktop-nav {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+
+      /* 12-column asymmetric editorial grids */
+      .hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .hero-left {
+        grid-column: 1 / span 7;
+      }
+
+      .hero-right {
+        grid-column: 8 / span 5;
+      }
+
+      .section-head-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2.5rem;
+        align-items: end;
+      }
+
+      .section-head-left {
+        grid-column: 1 / span 7;
+      }
+
+      .section-head-right {
+        grid-column: 8 / span 5;
+      }
+
+      /* 5-column horizontal radio/tab strip for Form MLL-01 */
+      .matter-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .matter-tab {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.45rem;
+        padding: 0.95rem 1rem;
+        border-bottom: none;
+        border-right: 1px solid var(--rule);
+      }
+
+      .matter-tab:nth-child(2n) {
+        border-right: 1px solid var(--rule);
+      }
+
+      .matter-tab:last-child {
+        grid-column: auto;
+        border-right: none;
+      }
+
+      .matter-tab.is-active {
+        box-shadow: inset 0 3px 0 0 var(--gold);
+      }
+
+      .form-notes-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      /* 2-column ruled ledger for Areas of Practice */
+      .practice-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .practice-cell {
+        padding: 2rem 2rem 2rem 0;
+        border-right: 1px solid var(--rule);
+      }
+
+      .practice-cell.col-even {
+        padding: 2rem 0 2rem 2rem;
+        border-right: none;
+      }
+
+      /* The Firm asymmetric profile */
+      .firm-profile-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .firm-portrait-col {
+        grid-column: 1 / span 4;
+      }
+
+      .firm-bio-col {
+        grid-column: 5 / span 8;
+      }
+
+      /* Three-column hairline-ruled engagement principles strip */
+      .principles-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
+        padding-top: 0;
+        margin-top: 3rem;
+      }
+
+      .principle-col {
+        border-top: none;
+        border-right: 1px solid var(--rule);
+        padding: 1.75rem 1.75rem;
+      }
+
+      .principle-col:first-child {
+        padding-left: 0;
+      }
+
+      .principle-col:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      /* Contact 5/7 asymmetric split */
+      .contact-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 3rem;
+      }
+
+      .contact-left {
+        grid-column: 1 / span 5;
+      }
+
+      .contact-right {
+        grid-column: 6 / span 7;
+      }
+
+      /* Footer columns */
+      .footer-top {
+        grid-template-columns: 6fr 3fr 3fr;
+        gap: 2.5rem;
+      }
+
+      .footer-bottom {
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        align-items: baseline;
+      }
+
+      .footer-copyright {
+        text-align: right;
+      }
+    }
+
+    /* ==========================================================================
+       14. DEDICATED A4 PRINT STYLESHEET — PRINTS ONLY FORM MLL-01 CLEANLY
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 15mm;
+    }
+
+    /* ==========================================================================
+       BRAND LOGO — raster lockup supplied by the practice, replacing the
+       earlier inline SVG interpretation.
+       ========================================================================== */
+    .brand-logo-img {
+      display: block;
+      width: 208px;
+      height: auto;
+    }
+
+    .site-footer .brand-logo-img {
+      width: 190px;
+    }
+
+    .print-logo-img {
+      display: block;
+      width: 168px;
+      height: auto;
+    }
+
+    /* Photograph mounts stay as editorial plates, but the file-picker
+       affordances are build tools rather than part of the design. */
+    .photo-load-label,
+    .photo-replace-label,
+    .photo-remove-btn {
+      display: none !important;
+    }
+
+    /* No verified portrait or named principal, so the firm section runs as a
+       single full-width column rather than a portrait-and-bio split. */
+    .firm-portrait-col {
+      display: none !important;
+    }
+
+    .firm-profile-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* The portrait column is hidden, so the bio must also stop being pinned to
+       grid column 5 by the desktop breakpoint. */
+    .firm-bio-col {
+      grid-column: 1 / -1 !important;
+    }
+
+    /* ==========================================================================
+       [DEMO LAYER 1/4] — PREVIEW WATERMARK (SCREEN)
+       --------------------------------------------------------------------------
+       This page is a design demonstration prepared for MLL Lawyers &
+       Consultants. It is not a live site. To publish a production build, search
+       for "[DEMO LAYER" and remove all four blocks, then drop the robots meta
+       tag and the "[DEMO]" title prefix.
+       ========================================================================== */
+    .demo-banner {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background-color: var(--ink);
+      color: var(--paper);
+      border-bottom: 1px solid var(--gold);
+      transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    .demo-banner.is-scrolled-away {
+      transform: translateY(-100%);
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.9rem;
+      padding: 0.5rem var(--gutter);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .demo-banner-tag {
+      display: inline-block;
+      padding: 0.1rem 0.5rem 0.15rem;
+      border: 1px solid var(--gold-light);
+      border-radius: var(--radius);
+      color: var(--gold-light);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .demo-banner-text {
+      font-weight: 500;
+    }
+
+    .demo-banner-sub {
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .demo-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-position: 50% 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Cg transform='rotate(-28 200 130)' fill='rgba(38,56,73,0.055)' font-family='Helvetica,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='200' y='122' font-size='30' font-weight='700' letter-spacing='6'%3EDEMO%3C/text%3E%3Ctext x='200' y='146' font-size='10.5' letter-spacing='2.4'%3EDESIGN PREVIEW%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .demo-footer-notice {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    .demo-footer-notice strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* A preview should not hand the practice's vector logo to anyone who
+       clicks "Download Logo". Delete this rule to restore the button. */
+    .footer-download-wrap {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-banner {
+        transition: none;
+      }
+    }
+
+    /* Website terms and privacy prose */
+    .terms-prose {
+      max-width: 74ch;
+    }
+
+    .terms-prose h3 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .terms-prose h3:not(:first-child) {
+      margin-top: 1.85rem;
+    }
+
+    .terms-prose p {
+      font-size: 0.96875rem;
+      line-height: 1.68;
+      color: var(--slate);
+    }
+
+    .terms-prose p + p {
+      margin-top: 0.85rem;
+    }
+
+    .demo-print-specimen {
+      display: none;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 10pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .skip-link,
+      .utility-strip,
+      .site-header,
+      .hero-section,
+      #practice,
+      #firm,
+      #contact,
+      .site-footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #preparation-form {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+      }
+
+      #preparation-form .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .form-sheet {
+        background: #FFFFFF !important;
+        border: 1pt solid #263849 !important;
+        border-top: 3pt solid #C98B1C !important;
+      }
+
+      .print-letterhead {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10pt 14pt;
+        border-bottom: 1pt solid #263849;
+      }
+
+      .print-letterhead-meta {
+        text-align: right;
+        font-size: 8.5pt;
+        color: #526475;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .form-header-strip,
+      .form-part-bar {
+        background: #F7F6F2 !important;
+        padding: 8pt 14pt !important;
+      }
+
+      .matter-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+
+      .matter-tab:nth-child(4n) {
+        border-right: none !important;
+      }
+
+      .matter-tab {
+        min-height: auto !important;
+        padding: 6pt 8pt !important;
+        border-bottom: none !important;
+        border-right: 0.75pt solid #D0D5DA !important;
+      }
+
+      .matter-tab:last-child {
+        border-right: none !important;
+      }
+
+      .checklist-idx {
+        padding: 7pt 0 7pt 12pt !important;
+      }
+
+      .checklist-box-wrap {
+        min-height: auto !important;
+        padding-top: 7.5pt !important;
+      }
+
+      .checklist-content {
+        padding: 6.5pt 12pt 6.5pt 4pt !important;
+        opacity: 1 !important;
+      }
+
+      .form-notes-grid {
+        grid-template-columns: 7fr 5fr !important;
+        padding: 10pt 14pt !important;
+      }
+
+      .form-mini-textarea {
+        min-height: 54pt !important;
+      }
+
+      .print-signoff {
+        display: block !important;
+        padding: 9pt 14pt;
+        border-top: 1pt solid #263849;
+        font-size: 8.5pt;
+        color: #263849;
+      }
+
+      .print-signoff-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16pt;
+        margin-bottom: 6pt;
+      }
+
+      .print-signoff-foot {
+        font-size: 8pt;
+        color: #526475;
+      }
+    }
+    /* ==========================================================================
+       [DEMO LAYER 2/4] — PREVIEW WATERMARK (PRINT)
+       The print stylesheet isolates Form MLL-01, so a printed or PDF'd sheet is
+       the most convincing "official" artifact this preview can produce. The
+       banner is flattened for paper and a specimen strip is forced onto the
+       sheet itself, where cropping cannot remove it.
+       ========================================================================== */
+    @media print {
+      .demo-banner {
+        position: static !important;
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: none !important;
+        border-bottom: 1pt solid #000000 !important;
+        transform: none !important;
+      }
+
+      .demo-banner-inner {
+        padding: 4pt 0 !important;
+        font-size: 9pt !important;
+      }
+
+      .demo-banner-tag {
+        border-color: #000000 !important;
+        color: #000000 !important;
+      }
+
+      .demo-watermark {
+        display: block !important;
+      }
+
+      .demo-print-specimen {
+        display: block !important;
+        padding: 4pt 8pt !important;
+        border-bottom: 1pt solid #000000 !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: var(--font-sans) !important;
+        font-size: 8pt !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.08em !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Skip link for keyboard navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ======================================================================
+       [DEMO LAYER 3/4] — PREVIEW BANNER & WATERMARK
+       This page is a design demonstration prepared for MLL Lawyers &
+       Consultants and is not a live site. Delete this block (and the other
+       "[DEMO LAYER" blocks) for production.
+       ====================================================================== -->
+  <div class="demo-banner" role="region" aria-label="Demo preview notice">
+    <div class="demo-banner-inner">
+      <span class="demo-banner-tag">Demo</span>
+      <span class="demo-banner-text">Design preview prepared for MLL Lawyers &amp; Consultants &mdash; not a live website.</span>
+      <span class="demo-banner-sub">Uses publicly listed information from the practice's current website.</span>
+    </div>
+  </div>
+  <div class="demo-watermark" aria-hidden="true"></div>
+
+  <!-- [DEMO LAYER] Auto-hide for the bar: it slides away as you scroll down and
+       returns when you scroll back up. Kept inside this block so the whole demo
+       layer still deletes in one go. -->
+  <script>
+    (function () {
+      'use strict';
+
+      var bar = document.querySelector('.demo-banner');
+      if (!bar) {
+        return;
+      }
+
+      var HIDE_AFTER = 4;  // px of downward movement before the bar hides
+      var TOP_ZONE = 80;   // always visible this close to the top of the page
+      var lastY = window.pageYOffset || document.documentElement.scrollTop;
+
+      // Deliberately no requestAnimationFrame queueing: a latched flag would
+      // stop updating if rAF is ever throttled, and the work here is a few
+      // comparisons plus an idempotent class toggle.
+      window.addEventListener('scroll', function () {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        var delta = y - lastY;
+
+        if (y <= TOP_ZONE) {
+          bar.classList.remove('is-scrolled-away');
+        } else if (delta > HIDE_AFTER) {
+          bar.classList.add('is-scrolled-away');
+        } else if (delta < -HIDE_AFTER) {
+          bar.classList.remove('is-scrolled-away');
+        }
+
+        lastY = y;
+      }, { passive: true });
+    })();
+  </script>
+
+  <!-- ======================================================================
+       1. TOP UTILITY STRIP
+       ====================================================================== -->
+  <div class="utility-strip no-print">
+    <div class="container">
+      <div class="utility-inner">
+        <div class="utility-group">
+          <span class="utility-firm">MLL Lawyers &middot; Consultants</span>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <span>Melbourne, Victoria</span>
+        </div>
+        <div class="utility-group">
+          <span class="utility-copy-item">
+            <span class="utility-val" id="util-phone-val">+61 414 580 588</span>
+            <button type="button" class="copy-btn copy-btn-mini" data-copy-target="util-phone-val" aria-label="Copy telephone number">Copy</button>
+          </span>
+          <span class="utility-sep" aria-hidden="true">|</span>
+          <span class="utility-copy-item">
+            <span class="utility-val" id="util-email-val">info@mlllawyers.com.au</span>
+            <button type="button" class="copy-btn copy-btn-mini" data-copy-target="util-email-val" aria-label="Copy email address">Copy</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. STICKY LIGHT HEADER WITH EXACT VECTORISED MLL LAWYERS LOGO
+       ====================================================================== -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#top" class="brand-link" aria-label="MLL Lawyers — Return to top">
+          <!-- Exact Vectorised MLL LAWYERS Logo (Golden-Amber Folded M Emblem + Slate-Navy MLL + Gold LAWYERS) -->
+            <img
+              src="assets/mll-logo.png"
+              alt="MLL Lawyers &amp; Consultants"
+              class="brand-logo-img"
+              width="262"
+              height="53"
+            >
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="#practice" class="nav-link">Practice areas</a></li>
+            <li><a href="#preparation-form" class="nav-link">Preparation form</a></li>
+            <li><a href="#firm" class="nav-link">The firm</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary header-cta">Enquire</a>
+        </nav>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span id="menu-toggle-text">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="#practice" class="mobile-nav-link">
+              <span>Practice areas</span>
+              <span class="mobile-nav-idx">01</span>
+            </a>
+          </li>
+          <li>
+            <a href="#preparation-form" class="mobile-nav-link">
+              <span>Preparation form (Form MLL-01)</span>
+              <span class="mobile-nav-idx">02</span>
+            </a>
+          </li>
+          <li>
+            <a href="#firm" class="mobile-nav-link">
+              <span>The firm</span>
+              <span class="mobile-nav-idx">03</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="mobile-nav-link">
+              <span>Contact</span>
+              <span class="mobile-nav-idx">04</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="btn btn-primary" style="width: 100%;">Enquire</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ====================================================================
+         3. ASYMMETRIC EDITORIAL OPENING (HERO) + PHOTO MOUNT FIG. 01
+         ==================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+
+          <!-- Left Column (7 cols) -->
+          <div class="hero-left">
+            <span class="kicker">Melbourne Legal Practice &middot; MLL Lawyers &amp; Consultants</span>
+
+            <h1 id="hero-title" class="hero-title">
+              Commercial, property and business law for Melbourne businesses and private clients.
+            </h1>
+
+            <p class="hero-lead">
+              MLL Lawyers &amp; Consultants is a boutique Melbourne practice offering commercial and legal services to businesses and private clients. We work closely with you to understand the business and the commercial outcome you need, explain the risks plainly, and give timely advice that seeks the best commercial solution in the circumstances.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Make an enquiry</a>
+              <a href="#preparation-form" class="btn btn-secondary">Prepare for your appointment</a>
+            </div>
+
+            <!-- Hairline-Ruled Contact Strip -->
+            <dl class="hero-contact-strip">
+              <div class="hero-strip-row">
+                <dt>Office location</dt>
+                <dd>Level 6, 160 Queen Street, Melbourne VIC 3000</dd>
+              </div>
+              <div class="hero-strip-row">
+                <dt>Telephone</dt>
+                <dd class="tabular">+61 414 580 588</dd>
+              </div>
+              <div class="hero-strip-row">
+                <dt>Email</dt>
+                <dd>info@mlllawyers.com.au</dd>
+              </div>
+              <div class="hero-strip-row">
+                <dt>Office hours</dt>
+                <dd class="tabular">By appointment &mdash; telephone or email to arrange a time</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Column (5 cols): Fig. 01 Architectural Photo Mount (4:5) -->
+          <div class="hero-right">
+            <figure class="photo-figure" id="figure-fig-01">
+              <div class="photo-stage ratio-4-5" id="stage-fig-01">
+                <span class="crop-tick crop-tl" aria-hidden="true"></span>
+                <span class="crop-tick crop-tr" aria-hidden="true"></span>
+                <span class="crop-tick crop-bl" aria-hidden="true"></span>
+                <span class="crop-tick crop-br" aria-hidden="true"></span>
+
+                <img
+                  id="img-fig-01"
+                  class="photo-img"
+                  src=""
+                  alt="MLL Lawyers office and practice photograph"
+                >
+
+                <div class="photo-empty-overlay">
+                  <span class="photo-plate-tag">Fig. 01 &middot; 4:5 Portrait</span>
+                  <div class="photo-plate-rule" aria-hidden="true"></div>
+                  <p class="photo-plate-title">Office / Practice Photograph</p>
+                  <p class="photo-plate-note">
+                    Photograph to be supplied by the practice.
+                  </p>
+                  <label class="photo-load-label focus-target">
+                    Load photo from mlllawyers.com.au
+                    <input
+                      type="file"
+                      accept="image/*"
+                      class="sr-only photo-file-input"
+                      data-mount="fig-01"
+                    >
+                  </label>
+                </div>
+
+                <label class="photo-replace-label focus-target">
+                  Replace
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="sr-only photo-file-input"
+                    data-mount="fig-01"
+                  >
+                </label>
+              </div>
+
+              <figcaption class="photo-caption">
+                <span><strong>Fig. 01</strong> &mdash; Office / Practice Photograph (mlllawyers.com.au)</span>
+                <button type="button" class="photo-remove-btn" data-remove="fig-01">Remove</button>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. INTERACTIVE DOCUMENT: FORM MLL-01 (MATTER PREPARATION CHECKLIST)
+         ==================================================================== -->
+    <section id="preparation-form" class="editorial-section" aria-labelledby="form-section-heading">
+      <div class="container">
+
+        <div class="section-head-grid no-print">
+          <div class="section-head-left">
+            <span class="kicker">01 / Client Preparation</span>
+            <h2 id="form-section-heading">First-appointment matter preparation sheet.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-note">
+              Bringing the relevant documents to your first consultation allows us to give concrete written advice sooner. Select your matter type below to tick off items, print a clean A4 copy, or attach your progress to an enquiry.
+            </p>
+          </div>
+        </div>
+
+        <!-- Physical Legal Stationery Form Sheet -->
+        <div id="form-mll-01" class="form-sheet" role="region" aria-label="Form MLL-01 Matter and First-Appointment Preparation Sheet">
+
+          <!-- Print-Only Official Letterhead -->
+          <div class="print-letterhead">
+              <img src="assets/mll-logo.png" alt="MLL Lawyers &amp; Consultants" class="print-logo-img" width="168" height="34">
+            <div class="print-letterhead-meta">
+              <div>MLL Lawyers &amp; Consultants &middot; Level 6, 160 Queen Street, Melbourne VIC 3000</div>
+              <div id="print-date-stamp">mlllawyers.com.au</div>
+            </div>
+          </div>
+
+          <!-- [DEMO LAYER] Printed specimen strip. Hidden on screen; forced on
+               by the print block so a printed or PDF'd sheet is never mistaken
+               for a genuine MLL Lawyers form. -->
+          <div class="demo-print-specimen" aria-hidden="true">
+            Specimen only &mdash; not a valid MLL Lawyers form &middot; design demonstration
+          </div>
+
+          <!-- Form Header Strip -->
+          <div class="form-header-strip">
+            <div class="form-code-group">
+              <span class="form-code">FORM MLL-01</span>
+              <span class="form-doc-title">Matter &amp; First-Appointment Preparation Sheet</span>
+            </div>
+            <div id="form-progress-text" class="form-progress-readout" role="status" aria-live="polite">
+              0 of 4 items ready
+            </div>
+          </div>
+          <div class="form-progress-track" aria-hidden="true">
+            <div id="form-progress-fill" class="form-progress-fill"></div>
+          </div>
+
+          <!-- Part A: Matter Type Selector -->
+          <div class="form-part">
+            <div class="form-part-bar">
+              <span class="form-part-label">Part A &mdash; Select Matter Type</span>
+              <span class="form-part-sub">Loads Victorian documents and statutory guidance</span>
+            </div>
+
+            <fieldset class="matter-selector-fieldset">
+              <legend class="sr-only">Select matter type for Form MLL-01</legend>
+              <div id="matter-strip" class="matter-strip">
+                <label class="matter-tab is-active" data-matter="property">
+                  <input type="radio" name="mllMatterType" value="property" checked>
+                  <span class="matter-tab-idx">01</span>
+                  <span class="matter-tab-name">Property &amp; Development</span>
+                </label>
+
+                <label class="matter-tab" data-matter="business_sales">
+                  <input type="radio" name="mllMatterType" value="business_sales">
+                  <span class="matter-tab-idx">02</span>
+                  <span class="matter-tab-name">Business Sale &amp; Purchase</span>
+                </label>
+
+                <label class="matter-tab" data-matter="structuring">
+                  <input type="radio" name="mllMatterType" value="structuring">
+                  <span class="matter-tab-idx">03</span>
+                  <span class="matter-tab-name">Structuring &amp; Succession</span>
+                </label>
+
+                <label class="matter-tab" data-matter="contracts">
+                  <input type="radio" name="mllMatterType" value="contracts">
+                  <span class="matter-tab-idx">04</span>
+                  <span class="matter-tab-name">Contracts &amp; Commercial</span>
+                </label>
+
+                <label class="matter-tab" data-matter="corporations">
+                  <input type="radio" name="mllMatterType" value="corporations">
+                  <span class="matter-tab-idx">05</span>
+                  <span class="matter-tab-name">Corporations</span>
+                </label>
+
+                <label class="matter-tab" data-matter="franchising">
+                  <input type="radio" name="mllMatterType" value="franchising">
+                  <span class="matter-tab-idx">06</span>
+                  <span class="matter-tab-name">Franchising &amp; Licensing</span>
+                </label>
+
+                <label class="matter-tab" data-matter="immigration">
+                  <input type="radio" name="mllMatterType" value="immigration">
+                  <span class="matter-tab-idx">07</span>
+                  <span class="matter-tab-name">Immigration</span>
+                </label>
+
+                <label class="matter-tab" data-matter="ip">
+                  <input type="radio" name="mllMatterType" value="ip">
+                  <span class="matter-tab-idx">08</span>
+                  <span class="matter-tab-name">Intellectual Property</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Part B: Dynamic Numbered Checklist (01-05) -->
+          <div class="form-part">
+            <div class="form-part-bar">
+              <span id="checklist-part-title" class="form-part-label">Part B &mdash; Matter Checklist</span>
+              <button type="button" id="btn-clear-ticks" class="clear-ticks-btn is-hidden no-print">Clear ticks</button>
+            </div>
+
+            <div id="checklist-list" class="checklist-list" role="group" aria-label="Document preparation checklist">
+              <!-- Rendered dynamically by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Part C: Victorian Practice Note & Client Notes -->
+          <div class="form-part">
+            <div class="form-notes-grid">
+              <div class="practice-note-box" aria-live="polite">
+                <div id="practice-note-heading" class="practice-note-heading">Victorian Practice Note</div>
+                <p id="practice-note-text" class="practice-note-text"></p>
+              </div>
+
+              <div>
+                <label for="mll-client-notes" class="form-mini-notes-label">
+                  Part C &mdash; Key Dates or Specific Questions (Optional)
+                </label>
+                <textarea
+                  id="mll-client-notes"
+                  class="form-mini-textarea"
+                  placeholder="Note any auction date, settlement deadline, lease option date, or tribunal hearing date..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Print-Only Client Signoff Footer -->
+          <div class="print-signoff">
+            <div class="print-signoff-row">
+              <span>Client name: _____________________________________</span>
+              <span>Appointment date &amp; time: ________________________</span>
+            </div>
+            <div class="print-signoff-foot">
+                      MLL Lawyers &middot; Level 6, 160 Queen Street, Melbourne VIC 3000 &middot; mlllawyers.com.au
+            </div>
+          </div>
+
+          <!-- Form Action Footer Bar -->
+          <div class="form-footer-bar no-print">
+            <span id="form-footer-status" class="form-footer-hint" aria-live="polite">
+              Incomplete documents do not prevent an initial conference; note missing items above.
+            </span>
+            <div class="form-footer-actions">
+              <button type="button" id="btn-print-form" class="btn btn-sheet">Print Form MLL-01 (A4)</button>
+              <button type="button" id="btn-attach-form" class="btn btn-primary">Attach checklist to enquiry</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. AREAS OF PRACTICE — EDITORIAL RULED INDEX + FILTER
+         ==================================================================== -->
+    <section id="practice" class="editorial-section" aria-labelledby="practice-heading">
+      <div class="container">
+
+        <div class="section-head-grid">
+          <div class="section-head-left">
+            <span class="kicker">02 / Practice Areas</span>
+            <h2 id="practice-heading">Legal matters we handle across Victoria.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-note">
+              Filter by practice area below or open the matching Form MLL-01 checklist to see what documents are useful before speaking with a solicitor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Underline Filter Strip -->
+        <div class="filter-bar">
+          <div class="filter-tabs" role="group" aria-label="Filter practice areas">
+            <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All matters</button>
+            <button type="button" class="filter-tab" data-filter="property" aria-pressed="false">Property</button>
+            <button type="button" class="filter-tab" data-filter="commercial" aria-pressed="false">Commercial</button>
+            <button type="button" class="filter-tab" data-filter="immigration" aria-pressed="false">Immigration</button>
+            <button type="button" class="filter-tab" data-filter="ip" aria-pressed="false">Intellectual property</button>
+          </div>
+          <span id="practice-count" class="filter-count" aria-live="polite">Showing 8 of 8 areas</span>
+        </div>
+
+        <!-- 2-Column Ruled Ledger -->
+        <div id="practice-ledger" class="practice-ledger">
+
+          <article class="practice-cell" data-groups="property">
+            <div class="practice-cell-top">
+              <span class="practice-num">01</span>
+              <div>
+                <h3>Property and Investing in Property</h3>
+                <span class="practice-cat-tag">Property</span>
+                <p class="practice-desc">
+                  Sales and purchases of residential and commercial property, retirement village units, leases, and property development from site acquisition through to sale.
+                </p>
+                <ul class="practice-scope">
+                  <li>Contracts of sale for residential and commercial property</li>
+                  <li>Retirement village units, freehold or leasehold title</li>
+                  <li>Commercial and retail leases, and domestic building contracts</li>
+                  <li>Development, mortgages, owners corporations, stamp duty and land tax</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="property">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="commercial">
+            <div class="practice-cell-top">
+              <span class="practice-num">02</span>
+              <div>
+                <h3>Business Sales and Purchases</h3>
+                <span class="practice-cat-tag">Commercial</span>
+                <p class="practice-desc">
+                  Acting for buyers and sellers of private businesses, from pre-contractual due diligence through to completion and the assignment of associated contracts.
+                </p>
+                <ul class="practice-scope">
+                  <li>Pre-contractual due diligence and advice</li>
+                  <li>Preparing, reviewing and negotiating the business sale agreement</li>
+                  <li>Warranties, conditions, restraints, confidentiality and non-disclosure agreements</li>
+                  <li>Assignment of material contracts, leases, licences and permits</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="business_sales">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="commercial">
+            <div class="practice-cell-top">
+              <span class="practice-num">03</span>
+              <div>
+                <h3>Business Structuring &amp; Succession Planning</h3>
+                <span class="practice-cat-tag">Commercial</span>
+                <p class="practice-desc">
+                  Choosing and establishing the right structure for a business or investment, and putting joint venture and asset protection arrangements in place.
+                </p>
+                <ul class="practice-scope">
+                  <li>Structuring through trusts, corporate entities and other trading entities</li>
+                  <li>Incorporation of entities and establishment of trusts</li>
+                  <li>Joint ventures, partnerships, unit trusts and shareholding arrangements</li>
+                  <li>Asset protection and risk management strategies</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="structuring">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="commercial">
+            <div class="practice-cell-top">
+              <span class="practice-num">04</span>
+              <div>
+                <h3>Contracts &mdash; Preparing, Advising and Negotiating</h3>
+                <span class="practice-cat-tag">Commercial</span>
+                <p class="practice-desc">
+                  Drafting, reviewing and negotiating commercial agreements, and explaining what the terms actually mean in plain language.
+                </p>
+                <ul class="practice-scope">
+                  <li>Joint venture, shareholder, buy-sell, loan and partnership agreements</li>
+                  <li>Distribution, service, confidentiality and intellectual property licences</li>
+                  <li>Domestic building contracts and standard terms of trade</li>
+                  <li>Contract breaches and the remedies available</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="contracts">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="commercial">
+            <div class="practice-cell-top">
+              <span class="practice-num">05</span>
+              <div>
+                <h3>Corporations and Commercial</h3>
+                <span class="practice-cat-tag">Commercial</span>
+                <p class="practice-desc">
+                  Corporate governance and compliance advice for companies and their directors, alongside the commercial agreements they operate under.
+                </p>
+                <ul class="practice-scope">
+                  <li>Corporations Act compliance and corporate governance</li>
+                  <li>ASIC requirements and lodgements</li>
+                  <li>Directors' duties and responsibilities</li>
+                  <li>Shareholders' rights under the Corporations Act and any shareholders agreement</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="corporations">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="commercial">
+            <div class="practice-cell-top">
+              <span class="practice-num">06</span>
+              <div>
+                <h3>Franchising and Licensing</h3>
+                <span class="practice-cat-tag">Commercial</span>
+                <p class="practice-desc">
+                  Advising franchisors and franchisees on franchise agreements, disclosure statements and the obligations that sit around them.
+                </p>
+                <ul class="practice-scope">
+                  <li>Establishing a franchise as a franchisor</li>
+                  <li>Franchisee rights and obligations under the franchise agreement</li>
+                  <li>Reviewing and advising on disclosure statements</li>
+                  <li>Franchising Code obligations and related leasing issues</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="franchising">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="immigration">
+            <div class="practice-cell-top">
+              <span class="practice-num">07</span>
+              <div>
+                <h3>Immigration Law</h3>
+                <span class="practice-cat-tag">Immigration</span>
+                <p class="practice-desc">
+                  Guiding visa applicants through the Australian visa system to the application that suits their circumstances. MARN 1277676.
+                </p>
+                <ul class="practice-scope">
+                  <li>Student and visitor visas</li>
+                  <li>Skilled visas, onshore and offshore</li>
+                  <li>Business investment and business skills migration</li>
+                  <li>Partner visas</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="immigration">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+          <article class="practice-cell" data-groups="ip">
+            <div class="practice-cell-top">
+              <span class="practice-num">08</span>
+              <div>
+                <h3>Intellectual Property, Copyright and Trade Marks</h3>
+                <span class="practice-cat-tag">Intellectual property</span>
+                <p class="practice-desc">
+                  Protecting and enforcing trade marks, copyright and confidential information, in Australia and internationally.
+                </p>
+                <ul class="practice-scope">
+                  <li>Trade mark registration and protection strategies</li>
+                  <li>Licensing and research and development agreements</li>
+                  <li>Management and enforcement, including internationally</li>
+                  <li>Breaches of copyright, and defending intellectual property claims</li>
+                </ul>
+              </div>
+            </div>
+            <div class="practice-cell-foot">
+              <button type="button" class="checklist-jump-btn" data-open-matter="ip">Open Form MLL-01 checklist &rarr;</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. THE FIRM (FIG. 02 &amp; FIG. 03)
+         ==================================================================== -->
+    <section id="firm" class="editorial-section" aria-labelledby="firm-heading">
+      <div class="container">
+
+        <div class="section-head-grid">
+          <div class="section-head-left">
+            <span class="kicker">03 / The Firm</span>
+            <h2 id="firm-heading">MLL Lawyers &amp; Consultants.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-note">
+              A boutique Melbourne law practice, offering commercial and legal services to businesses and private clients.
+            </p>
+          </div>
+        </div>
+
+        <!-- Asymmetric Profile: Fig. 02 Portrait + Principal & Firm Overview -->
+        <div class="firm-profile-grid">
+          <div class="firm-portrait-col">
+            <figure class="photo-figure" id="figure-fig-02">
+              <div class="photo-stage ratio-3-4" id="stage-fig-02">
+                <span class="crop-tick crop-tl" aria-hidden="true"></span>
+                <span class="crop-tick crop-tr" aria-hidden="true"></span>
+                <span class="crop-tick crop-bl" aria-hidden="true"></span>
+                <span class="crop-tick crop-br" aria-hidden="true"></span>
+
+                <img
+                  id="img-fig-02"
+                  class="photo-img"
+                  src=""
+                  alt="Practice photograph place holder"
+                >
+
+                <div class="photo-empty-overlay">
+                  <span class="photo-plate-tag">Fig. 02 &middot; 3:4 Portrait</span>
+                  <div class="photo-plate-rule" aria-hidden="true"></div>
+                  <p class="photo-plate-title">Practice photograph</p>
+                  <p class="photo-plate-note">
+                    Photograph to be supplied by the practice.
+                  </p>
+                  <label class="photo-load-label focus-target">
+                    Load photo from mlllawyers.com.au
+                    <input
+                      type="file"
+                      accept="image/*"
+                      class="sr-only photo-file-input"
+                      data-mount="fig-02"
+                    >
+                  </label>
+                </div>
+
+                <label class="photo-replace-label focus-target">
+                  Replace
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="sr-only photo-file-input"
+                    data-mount="fig-02"
+                  >
+                </label>
+              </div>
+
+              <figcaption class="photo-caption">
+                <span><strong>Fig. 02</strong> &mdash; Practice photograph</span>
+                <button type="button" class="photo-remove-btn" data-remove="fig-02">Remove</button>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="firm-bio-col">
+            <h3 class="firm-bio-title">Our approach</h3>
+            <p class="firm-bio-role">Boutique commercial practice &middot; Melbourne</p>
+
+            <p class="firm-bio-text">
+              MLL Lawyers &amp; Consultants is a boutique law practice based in Melbourne, offering commercial and legal services to businesses and private clients. We work closely with you so that we can better understand your business and your needs.
+            </p>
+            <p class="firm-bio-text muted">
+              We are committed to honest and upfront advice: explaining the risks affecting your business or your matter, and working with you to find possible solutions, so that you are placed in the best position to decide what course of action is most appropriate.
+            </p>
+
+            <dl class="firm-record-dl">
+              <div class="firm-record-row">
+                <dt>Practice</dt>
+                <dd>MLL Lawyers &amp; Consultants (mlllawyers.com.au)</dd>
+              </div>
+              <div class="firm-record-row">
+                <dt>Office</dt>
+                <dd>Level 6, 160 Queen Street, Melbourne VIC 3000</dd>
+              </div>
+              <div class="firm-record-row">
+                <dt>Postal</dt>
+                <dd>GPO Box 4630, Melbourne VIC 3000</dd>
+              </div>
+              <div class="firm-record-row">
+                <dt>Jurisdiction</dt>
+                <dd>Victoria, Australia</dd>
+              </div>
+              <div class="firm-record-row">
+                <dt>Migration</dt>
+                <dd>MARN 1277676</dd>
+              </div>
+              <div class="firm-record-row">
+                <dt>Fees</dt>
+                <dd>Competitive pricing, with the basis of charging discussed before work begins.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Full-Width Architectural Photo Mount: Fig. 03 (16:10) -->
+        <div class="firm-office-band">
+          <figure class="photo-figure" id="figure-fig-03">
+            <div class="photo-stage ratio-16-10" id="stage-fig-03">
+              <span class="crop-tick crop-tl" aria-hidden="true"></span>
+              <span class="crop-tick crop-tr" aria-hidden="true"></span>
+              <span class="crop-tick crop-bl" aria-hidden="true"></span>
+              <span class="crop-tick crop-br" aria-hidden="true"></span>
+
+              <img
+                id="img-fig-03"
+                class="photo-img"
+                src=""
+                alt="MLL Lawyers Melbourne office and conference room"
+              >
+
+              <div class="photo-empty-overlay">
+                <span class="photo-plate-tag">Fig. 03 &middot; 16:10 Landscape</span>
+                <div class="photo-plate-rule" aria-hidden="true"></div>
+                <p class="photo-plate-title">Practice / Melbourne Office Environment</p>
+                <p class="photo-plate-note">
+                  Load the office interior, meeting room, or Melbourne streetscape photograph from mlllawyers.com.au directly into this frame.
+                </p>
+                <label class="photo-load-label focus-target">
+                  Load photo from mlllawyers.com.au
+                  <input
+                    type="file"
+                    accept="image/*"
+                    class="sr-only photo-file-input"
+                    data-mount="fig-03"
+                  >
+                </label>
+              </div>
+
+              <label class="photo-replace-label focus-target">
+                Replace
+                <input
+                  type="file"
+                  accept="image/*"
+                  class="sr-only photo-file-input"
+                  data-mount="fig-03"
+                >
+              </label>
+            </div>
+
+            <figcaption class="photo-caption">
+              <span><strong>Fig. 03</strong> &mdash; Practice / Melbourne Office Environment (mlllawyers.com.au)</span>
+              <button type="button" class="photo-remove-btn" data-remove="fig-03">Remove</button>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Three-Column Hairline-Ruled Engagement Principles Strip -->
+        <div class="principles-strip">
+          <div class="principle-col">
+            <span class="principle-idx">01</span>
+            <h3>Costs discussed first</h3>
+            <p>
+              We discuss how we charge and what the work is likely to cost before any step is taken, so the value of the work can be weighed against its cost.
+            </p>
+          </div>
+
+          <div class="principle-col">
+            <span class="principle-idx">02</span>
+            <h3>Working closely with you</h3>
+            <p>
+              We believe in working closely with our clients so that we can better understand the business and the needs behind the matter.
+            </p>
+          </div>
+
+          <div class="principle-col">
+            <span class="principle-idx">03</span>
+            <h3>Honest, upfront advice</h3>
+            <p>
+              We explain the risks affecting your business or your matter and work with you to find possible solutions, so you can decide the most appropriate course.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. CONTACT & CONFIDENTIAL ENQUIRY SECTION
+         ==================================================================== -->
+    <section id="contact" class="editorial-section" aria-labelledby="contact-heading">
+      <div class="container">
+
+        <div class="section-head-grid">
+          <div class="section-head-left">
+            <span class="kicker">04 / Contact</span>
+            <h2 id="contact-heading">Contact &amp; confidential enquiry.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-note">
+              Telephone the office during business hours or outline your matter below. We respond to enquiries promptly to confirm availability and check for conflicts.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- Left Column (5 cols): Hairline-Ruled Office Details Ledger -->
+          <div class="contact-left">
+            <h3 class="office-ledger-title">Office details</h3>
+
+            <div class="office-ledger">
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Firm</span>
+                  <div class="office-ledger-val">MLL Lawyers &amp; Consultants</div>
+                </div>
+              </div>
+
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Website</span>
+                  <div class="office-ledger-val tabular" id="ledger-web">https://mlllawyers.com.au</div>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="ledger-web" aria-label="Copy website URL">Copy</button>
+              </div>
+
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Office address</span>
+                  <div class="office-ledger-val" id="ledger-address">Level 6, 160 Queen Street, Melbourne VIC 3000</div>
+                  <span class="office-ledger-sub">GPO Box 4630, Melbourne VIC 3000.</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="ledger-address" aria-label="Copy office address">Copy</button>
+              </div>
+
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Telephone</span>
+                  <div class="office-ledger-val tabular" id="ledger-phone">+61 414 580 588</div>
+                  <span class="office-ledger-sub">Facsimile +61 3 9376 4027.</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="ledger-phone" aria-label="Copy telephone number">Copy</button>
+              </div>
+
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Email</span>
+                  <div class="office-ledger-val" id="ledger-email">info@mlllawyers.com.au</div>
+                  <span class="office-ledger-sub">Enquiries are answered by the office.</span>
+                </div>
+                <button type="button" class="copy-btn" data-copy-target="ledger-email" aria-label="Copy email address">Copy</button>
+              </div>
+
+              <div class="office-ledger-row">
+                <div class="office-ledger-main">
+                  <span class="office-ledger-label">Business hours</span>
+                  <div class="office-ledger-val tabular">By appointment</div>
+                  <span class="office-ledger-sub">Telephone or email the office to arrange a time.</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="contact-disclaimer">
+              Submitting an enquiry does not create a solicitor&ndash;client relationship until a conflict check is completed and written instructions are accepted. Please do not include sensitive financial credentials or identification numbers in this form.
+            </p>
+          </div>
+
+          <!-- Right Column (7 cols): Confidential Enquiry Form -->
+          <div class="contact-right">
+            <div class="enquiry-sheet">
+              <div class="enquiry-sheet-head">
+                <h3>Confidential enquiry</h3>
+                <span class="enquiry-req-note">Fields marked <span class="req-star">*</span> are required</span>
+              </div>
+
+              <div id="attached-banner" class="attached-banner" role="status" aria-live="polite">
+                <span>Form MLL-01 checklist summary has been attached to your matter summary below.</span>
+                <button type="button" id="btn-dismiss-banner" class="banner-dismiss-btn">Dismiss</button>
+              </div>
+
+              <form id="enquiry-form" novalidate>
+                <div class="enquiry-fields">
+
+                  <div class="field-group">
+                    <label for="enq-name" class="field-label">Full name <span class="req-star" aria-hidden="true">*</span></label>
+                    <input type="text" id="enq-name" name="fullName" class="field-input" autocomplete="name" required aria-describedby="err-name">
+                    <span id="err-name" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="field-pair">
+                    <div class="field-group">
+                      <label for="enq-phone" class="field-label">Telephone <span class="req-star" aria-hidden="true">*</span></label>
+                      <input type="tel" id="enq-phone" name="telephone" class="field-input tabular" autocomplete="tel" placeholder="e.g. 0400 000 000" required aria-describedby="err-phone">
+                      <span id="err-phone" class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="field-group">
+                      <label for="enq-email" class="field-label">Email <span class="req-star" aria-hidden="true">*</span></label>
+                      <input type="email" id="enq-email" name="email" class="field-input" autocomplete="email" required aria-describedby="err-email">
+                      <span id="err-email" class="field-error" role="alert"></span>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="enq-matter" class="field-label">Matter type <span class="req-star" aria-hidden="true">*</span></label>
+                    <select id="enq-matter" name="matterType" class="field-select" required aria-describedby="err-matter">
+                      <option value="">Select a matter type</option>
+                      <option value="Property &amp; Development">Property &amp; Development</option>
+                      <option value="Business Sale &amp; Purchase">Business Sale &amp; Purchase</option>
+                      <option value="Structuring &amp; Succession">Structuring &amp; Succession</option>
+                      <option value="Contracts &amp; Commercial">Contracts &amp; Commercial</option>
+                      <option value="Corporations">Corporations</option>
+                      <option value="Franchising &amp; Licensing">Franchising &amp; Licensing</option>
+                      <option value="Immigration">Immigration</option>
+                      <option value="Intellectual Property">Intellectual Property</option>
+                      <option value="Other / not listed">Other / not listed</option>
+                    </select>
+                    <span id="err-matter" class="field-error" role="alert"></span>
+                  </div>
+
+                  <fieldset style="border: 0; padding: 0;">
+                    <legend class="field-label" style="margin-bottom: 0.5rem;">Preferred contact method</legend>
+                    <div class="contact-pref-group">
+                      <label class="pref-radio-label">
+                        <input type="radio" name="contactMethod" value="Telephone" checked>
+                        <span>Telephone</span>
+                      </label>
+                      <label class="pref-radio-label">
+                        <input type="radio" name="contactMethod" value="Email">
+                        <span>Email</span>
+                      </label>
+                      <label class="pref-radio-label">
+                        <input type="radio" name="contactMethod" value="Either">
+                        <span>Either</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <div class="field-group">
+                    <label for="enq-summary" class="field-label">Matter summary <span class="req-star" aria-hidden="true">*</span></label>
+                    <textarea
+                      id="enq-summary"
+                      name="summary"
+                      class="field-textarea"
+                      placeholder="Briefly describe your matter, relevant dates (such as auction, settlement, or court deadlines), and preferred callback times."
+                      required
+                      aria-describedby="err-summary"
+                    ></textarea>
+                    <span id="err-summary" class="field-error" role="alert"></span>
+                  </div>
+
+                  <div class="enquiry-submit-bar">
+                    <button type="submit" class="btn btn-primary">Submit enquiry</button>
+                    <button type="button" id="btn-reset-enquiry" class="btn btn-secondary">Clear form</button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Accessible Live Confirmation Panel -->
+              <div id="confirmation-panel" class="confirmation-panel" role="status" aria-live="polite" tabindex="-1">
+                <div class="confirmation-panel-title">
+                  Enquiry prepared &mdash; Reference <span id="conf-ref" class="confirmation-ref"></span>
+                </div>
+                <p id="conf-body" class="confirmation-panel-body"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. WEBSITE TERMS & PRIVACY
+         ==================================================================== -->
+    <section id="terms" class="editorial-section" aria-labelledby="terms-heading">
+      <div class="container">
+        <div class="section-head-grid">
+          <div class="section-head-left">
+            <span class="kicker">05 / Terms &amp; privacy</span>
+            <h2 id="terms-heading">Website terms and privacy.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-head-note">
+              A summary of the practice's published website terms of use and privacy policy, condensed for this preview.
+            </p>
+          </div>
+        </div>
+
+        <div class="terms-prose">
+          <h3>Disclaimer</h3>
+          <p>
+            The material on this website is general information only. It is not legal advice, and you should not rely on it as though it were. Accessing the site does not create a solicitor&ndash;client relationship; that only arises when the practice accepts written instructions after checking for conflicts.
+          </p>
+          <p>
+            The practice does not warrant that the material is accurate, complete or current, and the law changes. It does not endorse or take responsibility for the content of any linked website.
+          </p>
+
+          <h3>Privacy</h3>
+          <p>
+            Information is collected primarily to answer enquiries. The practice treats that information as confidential and handles it in line with the Privacy Act 1988 (Cth), without disclosing it to third parties except where the law requires or the client consents.
+          </p>
+          <p>
+            Any personal information sent through this website should be limited to what is needed to respond. Please do not send identification numbers or financial credentials through the enquiry form.
+          </p>
+
+          <h3>Copyright in this preview</h3>
+          <p>
+            Design preview &copy; 2026 Jenson Cremasco. The design, code and assembly of this page are supplied for evaluation only and are not licensed for use, publication or redistribution until an engagement is agreed in writing.
+          </p>
+          <p>
+            The practice's name and the factual information about the practice remain the practice's own. They are reproduced here only to show how the design would carry them.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       8. LIGHT EDITORIAL FOOTER
+       ====================================================================== -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-top">
+
+        <div>
+          <a href="#top" class="brand-link" aria-label="MLL Lawyers — Back to top">
+            <img
+              src="assets/mll-logo.png"
+              alt="MLL Lawyers &amp; Consultants"
+              class="brand-logo-img footer-logo-img"
+              width="262"
+              height="53"
+            >
+          </a>
+          <p class="footer-desc">
+            MLL Lawyers &amp; Consultants &mdash; a boutique Melbourne practice advising businesses and private clients.
+          </p>
+          <div class="footer-download-wrap">
+            <button type="button" id="btn-download-logo" class="btn btn-sheet" style="min-height: 40px; padding: 0.45rem 1rem; font-size: 0.8125rem;">
+              Download Logo (.svg)
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="#practice">Practice areas</a></li>
+            <li><a href="#preparation-form">Preparation form (Form MLL-01)</a></li>
+            <li><a href="#firm">The firm</a></li>
+            <li><a href="#contact">Contact &amp; enquiry</a></li>
+            <li><a href="#terms">Terms &amp; privacy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Practice</h3>
+          <ul class="footer-office-list tabular">
+            <li>MLL Lawyers &amp; Consultants</li>
+            <li>Level 6, 160 Queen Street</li>
+            <li>mlllawyers.com.au</li>
+            <li>Melbourne VIC 3000</li>
+            <li>MARN 1277676</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- [DEMO LAYER 4/4] — remove for production -->
+      <p class="demo-footer-notice">
+        <strong>Demo preview.</strong> This page is a design demonstration prepared for MLL Lawyers &amp; Consultants. It is not operated by, endorsed by, or affiliated with the practice. The practice information shown is drawn from the practice's publicly listed website and is reproduced here only to show how the design would carry it.
+      </p>
+
+      <div class="footer-bottom">
+        <p>
+          Information published on this website is general in nature, applies to Victoria, Australia, and does not constitute legal advice.
+        </p>
+        <p class="footer-copyright tabular">
+          &copy; <span id="footer-year">2026</span> Jenson Cremasco &middot; Design preview.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. MOBILE MENU DRAWER
+         -------------------------------------------------------------------- */
+      function initMobileMenu() {
+        var toggleBtn = document.getElementById('menu-toggle');
+        var toggleText = document.getElementById('menu-toggle-text');
+        var drawer = document.getElementById('mobile-drawer');
+        if (!toggleBtn || !drawer) return;
+
+        function setOpen(open) {
+          drawer.classList.toggle('is-open', open);
+          toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (toggleText) toggleText.textContent = open ? 'Close' : 'Menu';
+        }
+
+        toggleBtn.addEventListener('click', function () {
+          setOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
+        });
+
+        var links = drawer.querySelectorAll('a');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            setOpen(false);
+          });
+        }
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggleBtn.focus();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         2. INTERACTIVE ARCHITECTURAL PHOTO MOUNTS (FIG. 01, 02, 03)
+         -------------------------------------------------------------------- */
+      function initPhotoMounts() {
+        var fileInputs = document.querySelectorAll('.photo-file-input');
+        var removeButtons = document.querySelectorAll('.photo-remove-btn');
+
+        function loadPhotoIntoMount(mountId, file) {
+          var figure = document.getElementById('figure-' + mountId);
+          var stage = document.getElementById('stage-' + mountId);
+          var img = document.getElementById('img-' + mountId);
+          if (!figure || !stage || !img || !file) return;
+
+          try {
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              img.src = ev.target.result;
+              stage.classList.add('has-image');
+              figure.classList.add('has-image');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            // Gracefully ignore file read failure
+          }
+        }
+
+        for (var i = 0; i < fileInputs.length; i++) {
+          fileInputs[i].addEventListener('change', function (event) {
+            var input = event.target;
+            var file = input.files && input.files[0];
+            var mountId = input.getAttribute('data-mount');
+            if (file && mountId) {
+              loadPhotoIntoMount(mountId, file);
+            }
+          });
+        }
+
+        for (var j = 0; j < removeButtons.length; j++) {
+          removeButtons[j].addEventListener('click', function (event) {
+            var mountId = event.currentTarget.getAttribute('data-remove');
+            var figure = document.getElementById('figure-' + mountId);
+            var stage = document.getElementById('stage-' + mountId);
+            var img = document.getElementById('img-' + mountId);
+
+            if (img) img.src = '';
+            if (stage) stage.classList.remove('has-image');
+            if (figure) figure.classList.remove('has-image');
+
+            var matchingInputs = document.querySelectorAll('.photo-file-input[data-mount="' + mountId + '"]');
+            for (var k = 0; k < matchingInputs.length; k++) {
+              matchingInputs[k].value = '';
+            }
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. FORM MLL-01 — MATTER PREPARATION CHECKLIST ENGINE
+         -------------------------------------------------------------------- */
+      var MATTERS = {
+        property: {
+          title: 'Property & Development',
+          selectValue: 'Property & Development',
+          noteHeading: 'Victorian Property Practice Note',
+          noteText: 'Contracts for residential and commercial property in Victoria are normally prepared by the vendor\'s agent. Under the Electronic Conveyancing National Law, Verification of Identity must be completed before a transfer can be lodged electronically, and duty is usually payable within 30 days of the contract date.',
+          items: [
+            {
+              title: 'Contract of Sale and vendor statement (section 32)',
+              detail: 'Full copy from the selling agent, including the title search, plan, and council and water certificates.'
+            },
+            {
+              title: 'Verification of Identity documents',
+              detail: 'Current original passport and driver licence (or alternative documents accepted for VOI).'
+            },
+            {
+              title: 'Loan approval and lender details',
+              detail: 'Written approval or pre-approval, the amount to be borrowed, and your broker or bank contact.'
+            },
+            {
+              title: 'Development, title or lease particulars',
+              detail: 'Planning permits, subdivision plans, owners corporation certificates, or lease documentation where the matter involves them.'
+            }
+          ]
+        },
+        business_sales: {
+          title: 'Business Sale & Purchase',
+          selectValue: 'Business Sale & Purchase',
+          noteHeading: 'Business Sale Practice Note',
+          noteText: 'A sale of business usually involves both a business sale agreement and a lease, assignment or licence. Confirm early whether goodwill, plant, stock and restraints are included, and whether landlord or franchisor consent is needed before completion.',
+          items: [
+            {
+              title: 'Draft business sale agreement or broker memorandum',
+              detail: 'Any unsigned contract, information memorandum, or letter of offer provided by the broker or the other party.'
+            },
+            {
+              title: 'Financial statements and asset or stock list',
+              detail: 'Recent profit and loss information, plant and equipment schedule, and the agreed method for valuing stock.'
+            },
+            {
+              title: 'Lease, licence or franchise documentation',
+              detail: 'The current lease or licence for the premises, and any franchise agreement affecting the business.'
+            },
+            {
+              title: 'Entity documents for each party',
+              detail: 'ASIC company extract, ABN, and executed trust deed where a party contracts as trustee.'
+            }
+          ]
+        },
+        structuring: {
+          title: 'Structuring & Succession',
+          selectValue: 'Structuring & Succession',
+          noteHeading: 'Structuring Practice Note',
+          noteText: 'The appropriate structure depends on who the participants are, how profits are to be distributed, and how assets should be protected. Different structures carry different duties, duty and land tax consequences, so the choice is usually made together with an accountant.',
+          items: [
+            {
+              title: 'Proposed participants and their intended roles',
+              detail: 'Who will hold interests, in what proportions, and whether any party is a trustee or a company.'
+            },
+            {
+              title: 'Existing entities and documents',
+              detail: 'Current company extracts, trust deeds and any deeds of variation for existing structures.'
+            },
+            {
+              title: 'Asset and liability summary',
+              detail: 'The assets intended to go into the structure, any borrowings, and existing guarantees.'
+            },
+            {
+              title: 'Intended exit or succession arrangements',
+              detail: 'How and when participants may exit, and who is expected to take over on retirement or death.'
+            }
+          ]
+        },
+        contracts: {
+          title: 'Contracts & Commercial',
+          selectValue: 'Contracts & Commercial',
+          noteHeading: 'Commercial Contracts Practice Note',
+          noteText: 'Whether a party contracts as an individual, a company or a trustee affects liability, execution and duty. Standard-form terms and any negotiated amendments should be reviewed together rather than in isolation.',
+          items: [
+            {
+              title: 'Draft or current contract and schedules',
+              detail: 'The complete document, including annexures, specifications and any standard terms of trade.'
+            },
+            {
+              title: 'Entity details for each party',
+              detail: 'ACN or ABN, trust deed or partnership summary, and the capacity in which each party signs.'
+            },
+            {
+              title: 'Heads of agreement or correspondence',
+              detail: 'Any term sheet, letter of offer, or emails recording the commercial deal already discussed.'
+            },
+            {
+              title: 'Key dates, deliverables and completion',
+              detail: 'Milestones, payment terms, and any deadline by which the contract needs to be signed.'
+            }
+          ]
+        },
+        corporations: {
+          title: 'Corporations',
+          selectValue: 'Corporations',
+          noteHeading: 'Corporations Practice Note',
+          noteText: 'Directors\' duties under the Corporations Act apply regardless of company size, and ASIC lodgement obligations run to fixed statutory deadlines. Shareholders\' rights may be set by both the Act and any shareholders agreement.',
+          items: [
+            {
+              title: 'Current ASIC company extract',
+              detail: 'Details of the company, its officeholders, shareholders and registered office as currently recorded.'
+            },
+            {
+              title: 'Constitution and shareholders agreement',
+              detail: 'The company constitution and any shareholders agreement, including amendments.'
+            },
+            {
+              title: 'Board minutes or resolutions',
+              detail: 'Recent minutes, circulating resolutions, or the resolution proposed to be passed.'
+            },
+            {
+              title: 'The transaction or issue in question',
+              detail: 'A short description of the decision, dispute or lodgement that needs to be dealt with.'
+            }
+          ]
+        },
+        franchising: {
+          title: 'Franchising & Licensing',
+          selectValue: 'Franchising & Licensing',
+          noteHeading: 'Franchising Practice Note',
+          noteText: 'Franchising in Australia is regulated by the Franchising Code of Conduct, which requires a disclosure document and provides a cooling-off period for new franchisees. Renewal, transfer and termination rights are usually governed by the franchise agreement itself.',
+          items: [
+            {
+              title: 'Franchise agreement and variations',
+              detail: 'The current franchise agreement, any renewal or variation, and any associated deeds.'
+            },
+            {
+              title: 'Disclosure document',
+              detail: 'The disclosure document and annexures provided by the franchisor, together with the date it was given.'
+            },
+            {
+              title: 'Site lease or licence',
+              detail: 'The lease or licence for the franchised premises, and any landlord consent requirements.'
+            },
+            {
+              title: 'Correspondence about renewal or termination',
+              detail: 'Letters or emails about renewal, transfer, performance or termination, and the dates they were received.'
+            }
+          ]
+        },
+        immigration: {
+          title: 'Immigration',
+          selectValue: 'Immigration',
+          noteHeading: 'Migration Practice Note (MARN 1277676)',
+          noteText: 'Visa eligibility turns on the applicant\'s circumstances at the time of application, and conditions attached to a visa continue after it is granted. Documents should be current, and any change in circumstances should be raised before the application is lodged.',
+          items: [
+            {
+              title: 'Current passport and previous visas',
+              detail: 'Photo page of each passport, and any previous Australian visas or refusal decisions.'
+            },
+            {
+              title: 'The visa subclass or outcome you are seeking',
+              detail: 'The visa you have in mind, or a short description of what you are trying to achieve.'
+            },
+            {
+              title: 'Employment, study or sponsorship documents',
+              detail: 'Employment contracts, qualifications, skills assessments, or nomination and sponsorship approvals.'
+            },
+            {
+              title: 'Family members included in the application',
+              detail: 'Details of any partner or children to be included, and their relationship evidence.'
+            }
+          ]
+        },
+        ip: {
+          title: 'Intellectual Property',
+          selectValue: 'Intellectual Property',
+          noteHeading: 'Intellectual Property Practice Note',
+          noteText: 'Trade marks are registered for particular classes of goods and services, and protection is territorial, so overseas protection requires separate applications. Ownership can also be affected by agreements with contractors, developers or licensors.',
+          items: [
+            {
+              title: 'Trade mark or brand details',
+              detail: 'The words, logo or slogan to be protected, and the goods or services it is used for.'
+            },
+            {
+              title: 'Existing registrations or applications',
+              detail: 'Any Australian or overseas registrations, application numbers and their current status.'
+            },
+            {
+              title: 'Licence, assignment or development agreements',
+              detail: 'Any agreement under which intellectual property is licensed, assigned or developed by someone else.'
+            },
+            {
+              title: 'Evidence of use and known conflicts',
+              detail: 'Examples and dates of use, and any similar marks or businesses you are already aware of.'
+            }
+          ]
+        }
+      };
+
+      var formState = {
+        activeMatter: 'property',
+        checked: {
+          property: [false, false, false, false],
+          business_sales: [false, false, false, false],
+          structuring: [false, false, false, false],
+          contracts: [false, false, false, false],
+          corporations: [false, false, false, false],
+          franchising: [false, false, false, false],
+          immigration: [false, false, false, false],
+          ip: [false, false, false, false]
+        }
+      };
+
+      function updateFormProgress() {
+        var progressText = document.getElementById('form-progress-text');
+        var progressFill = document.getElementById('form-progress-fill');
+        var clearBtn = document.getElementById('btn-clear-ticks');
+        var arr = formState.checked[formState.activeMatter];
+        var total = arr.length;
+        var count = 0;
+
+        for (var i = 0; i < total; i++) {
+          if (arr[i]) count += 1;
+        }
+
+        if (progressText) {
+          progressText.textContent = count === total
+            ? 'All ' + total + ' items ready'
+            : count + ' of ' + total + ' items ready';
+          progressText.classList.toggle('is-ready', count === total);
+        }
+
+        if (progressFill) {
+          progressFill.style.width = Math.round((count / total) * 100) + '%';
+        }
+
+        if (clearBtn) {
+          clearBtn.classList.toggle('is-hidden', count === 0);
+        }
+      }
+
+      function renderFormChecklist(matterKey) {
+        formState.activeMatter = matterKey;
+        var data = MATTERS[matterKey];
+        if (!data) return;
+
+        // Sync active matter tab styling and radio state
+        var tabs = document.querySelectorAll('.matter-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var isMatch = tabs[i].getAttribute('data-matter') === matterKey;
+          tabs[i].classList.toggle('is-active', isMatch);
+          var radio = tabs[i].querySelector('input[type="radio"]');
+          if (radio) radio.checked = isMatch;
+        }
+
+        var partTitle = document.getElementById('checklist-part-title');
+        if (partTitle) {
+          partTitle.textContent = 'Part B \u2014 ' + data.title + ' Checklist';
+        }
+
+        var noteHeading = document.getElementById('practice-note-heading');
+        var noteText = document.getElementById('practice-note-text');
+        if (noteHeading) noteHeading.textContent = data.noteHeading;
+        if (noteText) noteText.textContent = data.noteText;
+
+        var listEl = document.getElementById('checklist-list');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        data.items.forEach(function (item, idx) {
+          var isChecked = Boolean(formState.checked[matterKey][idx]);
+          var numStr = '0' + (idx + 1);
+          var inputId = 'mll01-' + matterKey + '-' + idx;
+
+          var row = document.createElement('div');
+          row.className = 'checklist-row' + (isChecked ? ' is-checked' : '');
+
+          var idxDiv = document.createElement('div');
+          idxDiv.className = 'checklist-idx';
+          idxDiv.textContent = numStr;
+
+          var boxWrap = document.createElement('label');
+          boxWrap.className = 'checklist-box-wrap';
+          boxWrap.setAttribute('for', inputId);
+
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.id = inputId;
+          checkbox.checked = isChecked;
+          checkbox.setAttribute('aria-label', 'Mark item ' + numStr + ' ready: ' + item.title);
+
+          var customBox = document.createElement('span');
+          customBox.className = 'checkbox-square';
+          customBox.setAttribute('aria-hidden', 'true');
+          customBox.innerHTML =
+            '<svg class="checkbox-tick" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">' +
+            '<polyline points="2,6.5 4.8,9.2 10,3.2" stroke-linecap="square" stroke-linejoin="miter" />' +
+            '</svg>';
+
+          boxWrap.appendChild(checkbox);
+          boxWrap.appendChild(customBox);
+
+          var contentLabel = document.createElement('label');
+          contentLabel.className = 'checklist-content';
+          contentLabel.setAttribute('for', inputId);
+
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'checklist-title';
+          titleSpan.textContent = item.title;
+
+          var detailSpan = document.createElement('span');
+          detailSpan.className = 'checklist-detail';
+          detailSpan.textContent = item.detail;
+
+          contentLabel.appendChild(titleSpan);
+          contentLabel.appendChild(detailSpan);
+
+          checkbox.addEventListener('change', function () {
+            formState.checked[matterKey][idx] = checkbox.checked;
+            row.classList.toggle('is-checked', checkbox.checked);
+            updateFormProgress();
+          });
+
+          row.appendChild(idxDiv);
+          row.appendChild(boxWrap);
+          row.appendChild(contentLabel);
+          listEl.appendChild(row);
+        });
+
+        updateFormProgress();
+      }
+
+      function buildFormSummary() {
+        var matterKey = formState.activeMatter;
+        var data = MATTERS[matterKey];
+        var states = formState.checked[matterKey];
+        var readyItems = [];
+        var pendingItems = [];
+
+        data.items.forEach(function (item, idx) {
+          var line = '  ' + (states[idx] ? '[x] ' : '[ ] ') + '0' + (idx + 1) + '. ' + item.title;
+          if (states[idx]) {
+            readyItems.push(line);
+          } else {
+            pendingItems.push(line);
+          }
+        });
+
+        var notesEl = document.getElementById('mll-client-notes');
+        var clientNotes = notesEl ? notesEl.value.trim() : '';
+
+        var lines = [
+          'FORM MLL-01 — MATTER PREPARATION SUMMARY',
+          'Matter type: ' + data.title,
+          'Readiness: ' + readyItems.length + ' of ' + data.items.length + ' items gathered',
+          ''
+        ];
+
+        if (readyItems.length > 0) {
+          lines.push('Items gathered:');
+          lines.push(readyItems.join('\n'));
+        }
+        if (pendingItems.length > 0) {
+          lines.push('Items still to confirm or gather:');
+          lines.push(pendingItems.join('\n'));
+        }
+        if (clientNotes) {
+          lines.push('');
+          lines.push('Key dates / questions: ' + clientNotes);
+        }
+
+        return lines.join('\n');
+      }
+
+      function initPreparationForm() {
+        var radios = document.querySelectorAll('input[name="mllMatterType"]');
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].addEventListener('change', function (event) {
+            if (event.target.checked) {
+              renderFormChecklist(event.target.value);
+            }
+          });
+        }
+
+        var clearBtn = document.getElementById('btn-clear-ticks');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            formState.checked[formState.activeMatter] = [false, false, false, false, false];
+            renderFormChecklist(formState.activeMatter);
+          });
+        }
+
+        var printBtn = document.getElementById('btn-print-form');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            var dateStamp = document.getElementById('print-date-stamp');
+            if (dateStamp) {
+              var now = new Date();
+              dateStamp.textContent = 'mlllawyers.com.au \u00b7 Printed ' + now.toLocaleDateString('en-AU', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+              });
+            }
+            try {
+              window.print();
+            } catch (err) {
+              // Fail quietly if printing is restricted in preview iframe
+            }
+          });
+        }
+
+        var attachBtn = document.getElementById('btn-attach-form');
+        if (attachBtn) {
+          attachBtn.addEventListener('click', function () {
+            var matterSelect = document.getElementById('enq-matter');
+            var summaryBox = document.getElementById('enq-summary');
+            var banner = document.getElementById('attached-banner');
+            var statusHint = document.getElementById('form-footer-status');
+            var contactSection = document.getElementById('contact');
+
+            var activeData = MATTERS[formState.activeMatter];
+            if (matterSelect && activeData) {
+              matterSelect.value = activeData.selectValue;
+              matterSelect.setAttribute('aria-invalid', 'false');
+              var errMatter = document.getElementById('err-matter');
+              if (errMatter) errMatter.textContent = '';
+            }
+
+            if (summaryBox) {
+              summaryBox.value = buildFormSummary();
+              summaryBox.setAttribute('aria-invalid', 'false');
+              var errSummary = document.getElementById('err-summary');
+              if (errSummary) errSummary.textContent = '';
+            }
+
+            if (banner) banner.classList.add('is-visible');
+            if (statusHint) statusHint.textContent = 'Checklist attached to the confidential enquiry form below.';
+
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            setTimeout(function () {
+              var nameField = document.getElementById('enq-name');
+              if (nameField && !nameField.value.trim()) {
+                nameField.focus({ preventScroll: true });
+              } else if (summaryBox) {
+                summaryBox.focus({ preventScroll: true });
+              }
+            }, 450);
+          });
+        }
+
+        // Practice area "Open Form MLL-01 checklist ->" links
+        var jumpBtns = document.querySelectorAll('.checklist-jump-btn');
+        for (var j = 0; j < jumpBtns.length; j++) {
+          jumpBtns[j].addEventListener('click', function (event) {
+            var targetMatter = event.currentTarget.getAttribute('data-open-matter');
+            if (targetMatter && MATTERS[targetMatter]) {
+              renderFormChecklist(targetMatter);
+            }
+            var formSection = document.getElementById('preparation-form');
+            if (formSection) {
+              formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+
+        renderFormChecklist('property');
+      }
+
+      /* --------------------------------------------------------------------
+         4. AREAS OF PRACTICE FILTER & 2-COLUMN RULE ALIGNMENT
+         -------------------------------------------------------------------- */
+      function initPracticeFilter() {
+        var filterTabs = document.querySelectorAll('.filter-tab');
+        var cells = document.querySelectorAll('.practice-cell');
+        var countEl = document.getElementById('practice-count');
+
+        function applyFilter(group) {
+          var visibleIdx = 0;
+
+          for (var i = 0; i < cells.length; i++) {
+            var groups = (cells[i].getAttribute('data-groups') || '').split(' ');
+            var show = group === 'all' || groups.indexOf(group) !== -1;
+            cells[i].classList.toggle('is-hidden', !show);
+            cells[i].classList.remove('col-even');
+
+            if (show) {
+              visibleIdx += 1;
+              if (visibleIdx % 2 === 0) {
+                cells[i].classList.add('col-even');
+              }
+            }
+          }
+
+          for (var j = 0; j < filterTabs.length; j++) {
+            var active = filterTabs[j].getAttribute('data-filter') === group;
+            filterTabs[j].classList.toggle('is-active', active);
+            filterTabs[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+
+          if (countEl) {
+            countEl.textContent = 'Showing ' + visibleIdx + ' of ' + cells.length + ' areas';
+          }
+        }
+
+        for (var k = 0; k < filterTabs.length; k++) {
+          filterTabs[k].addEventListener('click', function (event) {
+            applyFilter(event.currentTarget.getAttribute('data-filter') || 'all');
+          });
+        }
+
+        applyFilter('all');
+      }
+
+      /* --------------------------------------------------------------------
+         5. IFRAME-SAFE CLIPBOARD COPY (document.execCommand)
+         -------------------------------------------------------------------- */
+      function copyTextSafely(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      function initCopyButtons() {
+        var buttons = document.querySelectorAll('.copy-btn');
+        for (var i = 0; i < buttons.length; i++) {
+          (function (btn) {
+            var timer = null;
+            btn.addEventListener('click', function () {
+              var targetId = btn.getAttribute('data-copy-target');
+              var targetEl = targetId ? document.getElementById(targetId) : null;
+              if (!targetEl) return;
+
+              var copied = copyTextSafely(targetEl.textContent.trim());
+              btn.textContent = copied ? 'Copied' : 'Copy';
+              if (copied) btn.classList.add('is-copied');
+
+              if (timer) clearTimeout(timer);
+              timer = setTimeout(function () {
+                btn.textContent = 'Copy';
+                btn.classList.remove('is-copied');
+              }, 2000);
+            });
+          })(buttons[i]);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. CONFIDENTIAL ENQUIRY FORM VALIDATION & LIVE CONFIRMATION
+         -------------------------------------------------------------------- */
+      function initEnquiryForm() {
+        var form = document.getElementById('enquiry-form');
+        var resetBtn = document.getElementById('btn-reset-enquiry');
+        var dismissBannerBtn = document.getElementById('btn-dismiss-banner');
+        var banner = document.getElementById('attached-banner');
+        var confirmationPanel = document.getElementById('confirmation-panel');
+        var confRef = document.getElementById('conf-ref');
+        var confBody = document.getElementById('conf-body');
+
+        if (!form) return;
+
+        var fields = {
+          name: document.getElementById('enq-name'),
+          phone: document.getElementById('enq-phone'),
+          email: document.getElementById('enq-email'),
+          matter: document.getElementById('enq-matter'),
+          summary: document.getElementById('enq-summary')
+        };
+
+        var errors = {
+          name: document.getElementById('err-name'),
+          phone: document.getElementById('err-phone'),
+          email: document.getElementById('err-email'),
+          matter: document.getElementById('err-matter'),
+          summary: document.getElementById('err-summary')
+        };
+
+        function setError(key, msg) {
+          if (fields[key]) {
+            fields[key].setAttribute('aria-invalid', msg ? 'true' : 'false');
+          }
+          if (errors[key]) {
+            errors[key].textContent = msg || '';
+          }
+        }
+
+        function clearAllErrors() {
+          ['name', 'phone', 'email', 'matter', 'summary'].forEach(function (k) {
+            setError(k, '');
+          });
+        }
+
+        ['name', 'phone', 'email', 'matter', 'summary'].forEach(function (k) {
+          if (!fields[k]) return;
+          var evtName = k === 'matter' ? 'change' : 'input';
+          fields[k].addEventListener(evtName, function () {
+            if (fields[k].value.trim()) setError(k, '');
+          });
+        });
+
+        if (dismissBannerBtn && banner) {
+          dismissBannerBtn.addEventListener('click', function () {
+            banner.classList.remove('is-visible');
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            clearAllErrors();
+            if (banner) banner.classList.remove('is-visible');
+            if (confirmationPanel) confirmationPanel.classList.remove('is-visible');
+          });
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearAllErrors();
+
+          var nameVal = fields.name.value.trim();
+          var phoneVal = fields.phone.value.trim();
+          var emailVal = fields.email.value.trim();
+          var matterVal = fields.matter.value.trim();
+          var summaryVal = fields.summary.value.trim();
+
+          var methodEl = form.querySelector('input[name="contactMethod"]:checked');
+          var contactMethod = methodEl ? methodEl.value : 'Telephone';
+
+          var firstInvalid = null;
+
+          if (!nameVal) {
+            setError('name', 'Please enter your full name.');
+            firstInvalid = firstInvalid || fields.name;
+          }
+          if (!phoneVal || phoneVal.replace(/[^0-9+]/g, '').length < 8) {
+            setError('phone', 'Please enter a valid Australian or international telephone number.');
+            firstInvalid = firstInvalid || fields.phone;
+          }
+          if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            setError('email', 'Please enter a valid email address.');
+            firstInvalid = firstInvalid || fields.email;
+          }
+          if (!matterVal) {
+            setError('matter', 'Please select a matter type.');
+            firstInvalid = firstInvalid || fields.matter;
+          }
+          if (!summaryVal || summaryVal.length < 10) {
+            setError('summary', 'Please enter a brief summary of your matter (at least 10 characters).');
+            firstInvalid = firstInvalid || fields.summary;
+          }
+
+          if (firstInvalid) {
+            if (confirmationPanel) confirmationPanel.classList.remove('is-visible');
+            firstInvalid.focus();
+            return;
+          }
+
+          var ref = 'MLL-' + String(Math.floor(100000 + Math.random() * 900000));
+          if (confRef) confRef.textContent = ref;
+          if (confBody) {
+            confBody.textContent =
+              'Thank you, ' + nameVal + '. Your ' + matterVal + ' enquiry (preferred contact: ' + contactMethod + ') has been validated and prepared for dispatch. Connect this form action to your mlllawyers.com.au server handler for live email delivery.';
+          }
+
+          if (confirmationPanel) {
+            confirmationPanel.classList.add('is-visible');
+            confirmationPanel.focus();
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         7. DOWNLOAD VECTOR LOGO (.SVG) EXPORT
+         -------------------------------------------------------------------- */
+      function initLogoDownload() {
+        var btn = document.getElementById('btn-download-logo');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+          try {
+            var svgContent = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 76" width="560" height="152">',
+              '  <title>MLL Lawyers</title>',
+              '  <g id="mll-emblem">',
+              '    <path d="M7,6 L16,6 L16,70 L7,70 Q4,70 4,67 L4,9 Q4,6 7,6 Z" fill="#D69A24"/>',
+              '    <polygon points="19,6 36.5,34 36.5,56 19,28" fill="#E2AA38"/>',
+              '    <polygon points="39.5,34 57,6 57,28 39.5,56" fill="#C58817"/>',
+              '    <path d="M60,6 L69,6 Q72,6 72,9 L72,67 Q72,70 69,70 L60,70 Z" fill="#D69A24"/>',
+              '  </g>',
+              '  <text x="88" y="45" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="47" letter-spacing="0.03em" fill="#263849">MLL</text>',
+              '  <text x="90" y="68" font-family="IBM Plex Sans, Helvetica Neue, Arial, sans-serif" font-weight="500" font-size="14" letter-spacing="0.34em" fill="#C98B1C">LAWYERS</text>',
+              '</svg>'
+            ].join('\n');
+
+            var blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = 'mll-lawyers-logo.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(function () {
+              URL.revokeObjectURL(url);
+            }, 1000);
+          } catch (err) {
+            // Fail gracefully if blob downloads are restricted
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         8. INITIALISE APPLICATION
+         -------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        initMobileMenu();
+        initPhotoMounts();
+        initPreparationForm();
+        initPracticeFilter();
+        initCopyButtons();
+        initEnquiryForm();
+        initLogoDownload();
+
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      });
+    })();
+  </script>
+</body>
+</html>
